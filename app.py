@@ -509,7 +509,7 @@ def logout():
     flash("You have been logged out successfully.")
     return redirect(url_for("home"))
 
+initialize_database()
 
 if __name__ == "__main__":
-    initialize_database()
-    app.run(debug=True)
+    app.run(debug=False)
