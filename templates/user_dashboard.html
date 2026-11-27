@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Citizen Dashboard | CivicConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F2F4F7;
+            color: #263445;
+        }
+
+        .dashboard-header {
+            background: #173F78;
+            color: white;
+            padding: 15px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .brand h2 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        .logout-btn {
+            background: #F3A640;
+            color: #102D55;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: white;
+        }
+
+        .dashboard-container {
+            width: 88%;
+            max-width: 1250px;
+            margin: 35px auto;
+        }
+
+        .welcome-section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 5px solid #F3A640;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .welcome-section h1 {
+            color: #173F78;
+            margin: 0 0 10px;
+        }
+
+        .welcome-section p {
+            color: #667085;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .section-heading {
+            color: #173F78;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-bottom: 35px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #DCE2EA;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(23,63,120,0.12);
+            border-color: #173F78;
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .dashboard-card h3 {
+            color: #173F78;
+            margin: 0 0 10px;
+        }
+
+        .dashboard-card p {
+            color: #667085;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card-btn {
+            display: inline-block;
+            background: #173F78;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .card-btn:hover {
+            background: #102D55;
+        }
+
+        .public-section {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            border: 1px solid #DCE2EA;
+            margin-bottom: 30px;
+        }
+
+        .public-section p {
+            color: #667085;
+            line-height: 1.6;
+        }
+
+        .dashboard-footer {
+            background: #102D55;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 650px) {
+            .dashboard-container {
+                width: 92%;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-section {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+
+        <div class="brand">
+            <img src="/static/images/CivicConnect City Pin Logo.png"
+                 alt="CivicConnect Logo">
+
+            <h2>CivicConnect</h2>
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="logout-btn">
+    Logout
+</a>
+
+    </header>
+
+
+    <main class="dashboard-container">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <h1>Welcome, {{ session.get('user_name') }}!</h1>
+
+            <p>
+                Your voice matters. Report civic issues, track your complaints
+                and help make your city a better place.
+            </p>
+
+        </section>
+
+
+<!-- COMPLAINT STATISTICS -->
+<section class="statistics-section">
+
+    <h2 class="section-heading">Your Complaint Overview</h2>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <div class="card-icon">📊</div>
+            <h3>Total Complaints</h3>
+            <h2>{{ total_complaints }}</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-icon">⏳</div>
+            <h3>Pending</h3>
+            <h2>{{ pending_complaints }}</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-icon">🔍</div>
+            <h3>Under Review</h3>
+            <h2>{{ under_review_complaints }}</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-icon">✅</div>
+            <h3>Resolved</h3>
+            <h2>{{ resolved_complaints }}</h2>
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- DASHBOARD OPTIONS -->
+        <section>
+
+            <h2 class="section-heading">Your Services</h2>
+
+            <div class="dashboard-grid">
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">📝</div>
+
+                    <h3>Submit a Complaint</h3>
+
+                    <p>
+                        Report problems related to roads, garbage,
+                        drainage, streetlights and other civic services.
+                    </p>
+
+                    <a href="{{ url_for('submit_complaint') }}" class="card-btn">
+    Report an Issue
+</a>
+
+                </div>
+
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">📋</div>
+
+                    <h3>My Complaints</h3>
+
+                    <p>
+                        View your submitted complaints and check
+                        their latest status using your tracking details.
+                    </p>
+
+                    <a href="{{ url_for('my_complaints') }}" class="card-btn">
+    View Complaints
+</a>
+
+                </div>
+
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">🔍</div>
+
+                    <h3>Track a Complaint</h3>
+
+                    <p>
+                        Check the progress of your complaint using
+                        its unique tracking ID.
+                    </p>
+
+                    <a href="{{ url_for('track_complaint') }}" class="card-btn">
+    Track Status
+</a>
+
+                </div>
+
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">🏙️</div>
+
+                    <h3>Public Complaints</h3>
+
+                    <p>
+                        Explore civic issues reported in your area
+                        and stay informed about their progress.
+                    </p>
+
+                    <a href="{{ url_for('public_complaints') }}" class="card-btn">
+    Explore Reports
+</a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PUBLIC INFORMATION -->
+        <section class="public-section">
+
+            <h2 class="section-heading">Make Your City Better</h2>
+
+            <p>
+                Every responsible report brings us one step closer
+                to cleaner, safer and better-managed communities.
+                Your participation makes a difference.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <footer class="dashboard-footer">
+
+        <p>
+            © 2026 CivicConnect. Your City. Your Voice.
+        </p>
+
+    </footer>
+
+</body>
+</html>

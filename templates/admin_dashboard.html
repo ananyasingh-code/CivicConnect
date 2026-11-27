@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | CivicConnect</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #F2F4F7;
+            color: #263445;
+            font-family: Arial, sans-serif;
+        }
+
+        .admin-header {
+            background: #173F78;
+            color: white;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .admin-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-brand img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .admin-brand h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .admin-brand p {
+            margin: 4px 0 0;
+            font-size: 12px;
+            color: #E0E8F3;
+        }
+
+        .logout-btn {
+            color: white;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.6);
+            padding: 10px 18px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: white;
+            color: #173F78;
+        }
+
+        .dashboard-container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 35px auto;
+        }
+
+        .welcome-section {
+            margin-bottom: 30px;
+        }
+
+        .welcome-section h1 {
+            color: #173F78;
+            margin-bottom: 8px;
+        }
+
+        .welcome-section p {
+            color: #667085;
+            margin: 0;
+        }
+
+        .section-heading {
+            color: #173F78;
+            margin: 30px 0 18px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px 16px;
+            border-radius: 10px;
+            border: 1px solid #DCE2EA;
+            border-left: 4px solid #173F78;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(23,63,120,0.12);
+        }
+
+        .stat-card p {
+            color: #667085;
+            margin: 0 0 12px;
+            font-size: 14px;
+        }
+
+        .stat-card h2 {
+            color: #173F78;
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .pending-card {
+            border-left-color: #E09A28;
+        }
+
+        .review-card {
+            border-left-color: #3478C8;
+        }
+
+        .forwarded-card {
+            border-left-color: #8064B5;
+        }
+
+        .resolved-card {
+            border-left-color: #299568;
+        }
+
+        .admin-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .action-card {
+            background: white;
+            border: 1px solid #DCE2EA;
+            border-radius: 10px;
+            padding: 22px;
+            transition: 0.3s;
+        }
+
+        .action-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(23,63,120,0.12);
+        }
+
+        .action-card h3 {
+            color: #173F78;
+            margin-top: 0;
+        }
+
+        .action-card p {
+            color: #667085;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .action-btn {
+            display: inline-block;
+            background: #173F78;
+            color: white;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .action-btn:hover {
+            background: #102D55;
+        }
+
+        .complaints-panel {
+            background: white;
+            border: 1px solid #DCE2EA;
+            border-radius: 10px;
+            padding: 22px;
+            overflow-x: auto;
+        }
+
+        .complaints-panel h2 {
+            color: #173F78;
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #E8ECF1;
+        }
+
+        th {
+            background: #F2F4F7;
+            color: #173F78;
+            font-size: 14px;
+        }
+
+        td {
+            color: #667085;
+            font-size: 14px;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 35px 10px;
+            color: #667085;
+        }
+
+        .admin-footer {
+            background: #102D55;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 950px) {
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .admin-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .admin-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-container {
+                width: 92%;
+            }
+
+            .admin-header {
+                padding: 14px 4%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ADMIN HEADER -->
+    <header class="admin-header">
+
+        <div class="admin-brand">
+            <img src="/static/images/CivicConnect City Pin Logo.png"
+                 alt="CivicConnect Logo">
+
+            <div>
+                <h2>CivicConnect</h2>
+                <p>Administration Portal</p>
+            </div>
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        
+    </header>
+
+
+    <main class="dashboard-container">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+            <h1>Admin Dashboard</h1>
+            <p>Monitor civic complaints, review reports and manage resolution progress.</p>
+        </section>
+
+
+        <!-- STATISTICS -->
+        <h2 class="section-heading">Complaints Overview</h2>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Complaints</p>
+                <h2>{{ total_complaints }}</h2>
+            </div>
+
+            <div class="stat-card pending-card">
+                <p>Pending</p>
+                <h2>{{ pending_complaints }}</h2>
+            </div>
+
+            <div class="stat-card review-card">
+                <p>Under Review</p>
+                <h2>{{ under_review_complaints }}</h2>
+            </div>
+
+            <div class="stat-card forwarded-card">
+                <p>Forwarded</p>
+                <h2>{{ forwarded_complaints }}</h2>
+            </div>
+
+            <div class="stat-card resolved-card">
+                <p>Resolved</p>
+                <h2>{{ resolved_complaints }}</h2>
+            </div>
+
+        </section>
+
+
+        <!-- ADMIN ACTIONS -->
+        <h2 class="section-heading">Management Tools</h2>
+
+        <section class="admin-actions">
+
+            <div class="action-card">
+                <h3>All Complaints</h3>
+                <p>View and manage complaints submitted by citizens.</p>
+                <a href="{{ url_for('admin_complaints') }}" class="action-btn">
+    View Complaints
+</a>
+            </div>
+
+            <div class="action-card">
+                <h3>Verify Reports</h3>
+                <p>Review submitted complaint details and verify reports.</p>
+                <a href="{{ url_for('admin_complaints') }}" class="action-btn">Verify Reports</a>
+            </div>
+
+            <div class="action-card">
+                <h3>Update Status</h3>
+                <p>Manage complaint progress and resolution status.</p>
+                <a href="{{ url_for('admin_complaints') }}" class="action-btn">Manage Status</a>
+            </div>
+
+        </section>
+
+
+        <!-- RECENT COMPLAINTS -->
+        <section class="complaints-panel">
+
+            <h2>Recent Complaints</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Complaint ID</th>
+                        <th>Category</th>
+                        <th>Location</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+    {% if recent_complaints %}
+
+        {% for complaint in recent_complaints %}
+
+            <tr>
+                <td>{{ complaint.tracking_id }}</td>
+                <td>{{ complaint.category }}</td>
+                <td>{{ complaint.location }}</td>
+                <td>{{ complaint.created_at }}</td>
+                <td>{{ complaint.status }}</td>
+            </tr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <tr>
+            <td colspan="5" class="empty-message">
+                No complaints available yet. Submitted complaints will appear here.
+            </td>
+        </tr>
+
+    {% endif %}
+
+</tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="admin-footer">
+        <p>© 2026 CivicConnect | Administration Portal</p>
+        <p>Working towards cleaner, safer and better communities.</p>
+    </footer>
+
+</body>
+</html>

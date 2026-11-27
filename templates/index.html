@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CivicConnect | Your City, Your Voice</title>
+
+    <meta name="description" content="CivicConnect is a citizen-focused platform to report civic issues, track complaints and promote transparent public services.">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body>
+
+    <!-- ================= HEADER / NAVBAR ================= -->
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <a href="#home" class="brand">
+                <div class="brand-logo">
+                    <img src="/static/images/CivicConnect City Pin Logo.png"
+                         alt="CivicConnect Logo">
+                </div>
+
+                <div class="brand-text">
+                    <h1>CivicConnect</h1>
+                    <p>Citizen Civic Services Portal</p>
+                </div>
+            </a>
+
+            <nav class="main-nav">
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#services">Our Services</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#updates">Updates</a>
+            </nav>
+
+            <a href="#access" class="header-login">
+                Login / Register
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <main>
+
+        <section class="hero-section" id="home">
+
+            <div class="hero-container">
+
+                <div class="hero-content">
+
+                    <span class="hero-tagline">
+                        A SMARTER WAY TO BUILD BETTER CITIES
+                    </span>
+
+                    <h2>
+                        Your City.<br>
+                        Your Voice.<br>
+                        <span>Our Responsibility.</span>
+                    </h2>
+
+                    <p>
+                        CivicConnect provides citizens with a simple and
+                        transparent way to report civic issues, track
+                        complaints and stay informed about developments
+                        in their communities.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#access" class="btn btn-primary">
+                            Report an Issue
+                        </a>
+
+                        <a href="#about" class="btn btn-secondary">
+                            Explore CivicConnect
+                        </a>
+
+                    </div>
+
+                    <div class="hero-trust">
+                        <span>Citizen-focused</span>
+                        <span>Transparent</span>
+                        <span>Accessible</span>
+                    </div>
+
+                </div>
+
+
+                <div class="hero-image">
+                    <img
+                        src="/static/images/hero-banner.jpg"
+                        alt="A clean and well-managed city"
+                    >
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ABOUT SECTION ================= -->
+
+        <section class="about-section section-padding" id="about">
+
+            <div class="section-container">
+
+                <div class="about-image">
+                    <img
+                        src="/static/images/about-civicconnect.jpg"
+                        alt="Citizens participating in community development"
+                    >
+                </div>
+
+                <div class="about-content">
+
+                    <span class="section-tag">ABOUT CIVICCONNECT</span>
+
+                    <h2>
+                        Making Every Civic Concern
+                        <span>Count.</span>
+                    </h2>
+
+                    <p>
+                        CivicConnect is a citizen-focused digital platform
+                        designed to bridge the communication gap between
+                        citizens and civic authorities.
+                    </p>
+
+                    <p>
+                        From damaged roads and overflowing garbage to
+                        drainage problems and faulty streetlights, the
+                        platform helps citizens report local problems
+                        and follow their progress.
+                    </p>
+
+                    <p>
+                        Our aim is to encourage public participation,
+                        improve transparency and support better
+                        community development.
+                    </p>
+
+                    <a href="#services" class="text-link">
+                        Discover Our Services →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SERVICES SECTION ================= -->
+
+        <section class="services-section section-padding" id="services">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <span class="section-tag">OUR SERVICES</span>
+
+                    <h2>
+                        What Can You Report?
+                    </h2>
+
+                    <p>
+                        Help improve your surroundings by reporting
+                        civic problems that need attention.
+                    </p>
+
+                </div>
+
+
+                <div class="services-grid">
+
+                    <div class="service-card">
+
+                        <div class="service-image">
+                            <img
+                                src="/static/images/road-issues.jpg"
+                                alt="Road damage"
+                            >
+                        </div>
+
+                        <div class="service-content">
+                            <h3>Road & Infrastructure</h3>
+                            <p>
+                                Report damaged roads, potholes and
+                                infrastructure-related problems.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="service-card">
+
+                        <div class="service-image">
+                            <img
+                                src="/static/images/garbage-management.jpg"
+                                alt="Waste management"
+                            >
+                        </div>
+
+                        <div class="service-content">
+                            <h3>Waste Management</h3>
+                            <p>
+                                Report overflowing garbage bins,
+                                waste accumulation and sanitation issues.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="service-card">
+
+                        <div class="service-image">
+                            <img
+                                src="/static/images/drainage-issues.jpg"
+                                alt="Drainage problem"
+                            >
+                        </div>
+
+                        <div class="service-content">
+                            <h3>Drainage & Water</h3>
+                            <p>
+                                Bring attention to blocked drains,
+                                waterlogging and water-related issues.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="service-card">
+
+                        <div class="service-image">
+                            <img
+                                src="/static/images/streetlights.jpg"
+                                alt="Street lighting"
+                            >
+                        </div>
+
+                        <div class="service-content">
+                            <h3>Streetlights & Electricity</h3>
+                            <p>
+                                Report faulty streetlights and
+                                public lighting problems.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= HOW IT WORKS ================= -->
+
+        <section class="how-section section-padding" id="how-it-works">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <span class="section-tag">SIMPLE & TRANSPARENT</span>
+
+                    <h2>How CivicConnect Works</h2>
+
+                    <p>
+                        Reporting a civic problem is simple.
+                        Follow these six steps.
+                    </p>
+
+                </div>
+
+
+                <div class="steps-grid">
+
+                    <div class="step-card">
+                        <span class="step-number">01</span>
+                        <div class="step-icon">🌐</div>
+                        <h3>Visit the Website</h3>
+                        <p>Access the CivicConnect platform.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">02</span>
+                        <div class="step-icon">📝</div>
+                        <h3>Report an Issue</h3>
+                        <p>Select a category, describe the problem and upload a photograph.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">03</span>
+                        <div class="step-icon">📍</div>
+                        <h3>Add Location</h3>
+                        <p>Identify where the civic issue exists.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">04</span>
+                        <div class="step-icon">🎫</div>
+                        <h3>Get Tracking ID</h3>
+                        <p>Receive a unique complaint reference number.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">05</span>
+                        <div class="step-icon">📊</div>
+                        <h3>Track Progress</h3>
+                        <p>Check whether your complaint is pending, under review, forwarded or resolved.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">06</span>
+                        <div class="step-icon">🏙️</div>
+                        <h3>View Public Reports</h3>
+                        <p>See reported civic problems and their progress in your area.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= UPDATES SECTION ================= -->
+
+        <section class="updates-section section-padding" id="updates">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <span class="section-tag">STAY INFORMED</span>
+
+                    <h2>Latest Updates & Announcements</h2>
+
+                    <p>
+                        Stay informed about civic developments,
+                        platform announcements and important updates.
+                    </p>
+
+                </div>
+
+
+                <div class="updates-grid">
+
+                    <div class="update-card">
+
+                        <div class="update-image">
+                            <img
+                                src="/static/images/civic-awareness.jpg"
+                                alt="Community awareness"
+                            >
+                        </div>
+
+                        <div class="update-content">
+                            <span class="update-label">PUBLIC AWARENESS</span>
+                            <h3>Be a Responsible Citizen</h3>
+                            <p>
+                                Your participation can help make
+                                your neighbourhood cleaner and better.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="update-card">
+
+                        <div class="update-image">
+                            <img
+                                src="/static/images/community-development.jpg"
+                                alt="Community development"
+                            >
+                        </div>
+
+                        <div class="update-content">
+                            <span class="update-label">COMMUNITY</span>
+                            <h3>Building Better Communities</h3>
+                            <p>
+                                Collective participation can contribute
+                                to improved local civic services.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="updates-note">
+                    Official platform announcements will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STATISTICS SECTION ================= -->
+
+        <section class="statistics-section section-padding">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <span class="section-tag">OUR IMPACT</span>
+
+                    <h2>Transparency Through Information</h2>
+
+                    <p>
+                        CivicConnect aims to make civic reporting
+                        and complaint progress more visible.
+                    </p>
+
+                </div>
+
+
+                <div class="statistics-grid">
+
+                    <div class="stat-card">
+                        <span class="stat-icon">📋</span>
+                        <h3>—</h3>
+                        <p>Total Reports</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-icon">⏳</span>
+                        <h3>—</h3>
+                        <p>Pending Reports</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-icon">🔄</span>
+                        <h3>—</h3>
+                        <p>Reports Under Review</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-icon">✓</span>
+                        <h3>—</h3>
+                        <p>Resolved Reports</p>
+                    </div>
+
+                </div>
+
+                <p class="statistics-note">
+                    Live statistics will be displayed after backend
+                    and database integration.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= USER / ADMIN ACCESS ================= -->
+
+        <section class="access-section section-padding" id="access">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <span class="section-tag">ACCESS CIVICCONNECT</span>
+
+                    <h2>How Would You Like to Continue?</h2>
+
+                    <p>
+                        Select the appropriate portal to access
+                        CivicConnect services.
+                    </p>
+
+                </div>
+
+
+                <div class="access-grid">
+
+                    <div class="access-card">
+
+                        <div class="access-icon">👤</div>
+
+                        <h3>Citizen / User Portal</h3>
+
+                        <p>
+                            Report civic issues, track complaints
+                            and explore public reports.
+                        </p>
+
+                        <a href="{{ url_for('user_login') }}"
+                           class="btn btn-primary">
+                            Continue as User
+                        </a>
+
+                    </div>
+
+
+                    <div class="access-card">
+
+                        <div class="access-icon">🛡️</div>
+
+                        <h3>Administrator Portal</h3>
+
+                        <p>
+                            Authorized administrators can verify,
+                            manage and update submitted complaints.
+                        </p>
+
+                        <a href="{{ url_for('admin_login') }}"
+                           class="btn btn-secondary">
+                            Continue as Admin
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FINAL CTA ================= -->
+
+        <section class="cta-section">
+
+            <div class="cta-container">
+
+                <div class="cta-content">
+
+                    <h2>
+                        Together, Let's Build
+                        Better Communities.
+                    </h2>
+
+                    <p>
+                        Every report matters. Every voice counts.
+                        Be a part of positive civic change.
+                    </p>
+
+                    <a href="#access" class="btn btn-light">
+                        Get Started
+                    </a>
+
+                </div>
+
+                <div class="cta-image">
+
+                    <img
+                        src="/static/images/community-city.jpg"
+                        alt="A better and cleaner community"
+                    >
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-about">
+
+                <div class="footer-brand">
+                    <img
+                        src="/static/images/CivicConnect City Pin Logo.png"
+                        alt="CivicConnect Logo"
+                    >
+
+                    <h2>CivicConnect</h2>
+                </div>
+
+                <p>
+                    A citizen-focused civic reporting platform
+                    encouraging transparency, participation
+                    and better communities.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#services">Our Services</a>
+                <a href="#how-it-works">How It Works</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Useful Information</h3>
+
+                <a href="#updates">Latest Updates</a>
+                <a href="#access">User Portal</a>
+                <a href="#access">Admin Portal</a>
+
+            </div>
+
+
+            <div class="footer-contact">
+
+                <h3>Our Purpose</h3>
+
+                <p>
+                    Encouraging citizens to participate in
+                    improving their local communities.
+                </p>
+
+                <p class="footer-highlight">
+                    Your City. Your Voice. Our Responsibility.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 CivicConnect. All Rights Reserved.
+            </p>
+
+            <p>
+                An independent citizen-focused civic service platform.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

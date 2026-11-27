@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Complaints | CivicConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F2F4F7;
+            color: #263445;
+        }
+
+        .page-header {
+            background: #173F78;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .page-header h2 {
+            margin: 0;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            border: 1px solid white;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .complaint-card {
+            background: white;
+            padding: 24px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .complaint-card h3 {
+            color: #173F78;
+            margin-top: 0;
+        }
+
+        .complaint-card p {
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            background: #FFF2D8;
+            color: #8A5A00;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .complaint-image {
+            max-width: 220px;
+            max-height: 160px;
+            object-fit: cover;
+            border-radius: 7px;
+        }
+
+        .empty-message {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .submit-btn {
+            display: inline-block;
+            background: #173F78;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 92%;
+            }
+
+            .page-header {
+                padding: 20px 4%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="page-header">
+        <h2>My Complaints</h2>
+
+        <a href="{{ url_for('user_dashboard') }}" class="back-btn">
+            Back to Dashboard
+        </a>
+    </header>
+
+    <main class="container">
+
+        <h1>Your Submitted Complaints</h1>
+        <p>View and monitor the status of your reported civic issues.</p>
+
+        {% if complaints %}
+
+            {% for complaint in complaints %}
+
+                <div class="complaint-card">
+
+                    <h3>{{ complaint.category }}</h3>
+
+                    <p>
+                        <strong>Tracking ID:</strong>
+                        {{ complaint.tracking_id }}
+                    </p>
+
+                    <p>
+                        <strong>Description:</strong>
+                        {{ complaint.description }}
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ complaint.location }}
+                    </p>
+
+                    <p>
+                        <strong>Submitted On:</strong>
+                        {{ complaint.created_at }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        <span class="status">
+                            {{ complaint.status }}
+                        </span>
+                    </p>
+
+                    {% if complaint.image %}
+                        <p><strong>Attached Image:</strong></p>
+
+                        <img
+                            src="{{ url_for('static', filename=complaint.image) }}"
+                            alt="Complaint image"
+                            class="complaint-image"
+                        >
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-message">
+                <h2>No Complaints Yet</h2>
+                <p>You haven't submitted any civic complaints.</p>
+
+                <a href="{{ url_for('submit_complaint') }}"
+                   class="submit-btn">
+                    Report an Issue
+                </a>
+            </div>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

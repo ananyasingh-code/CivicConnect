@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Reports | CivicConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F2F4F7;
+            color: #263445;
+        }
+
+        header {
+            background: #173F78;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            border: 1px solid white;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .container h1 {
+            color: #173F78;
+        }
+
+        .complaint-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+            margin-top: 25px;
+        }
+
+        .complaint-card {
+            background: white;
+            padding: 23px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .complaint-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 7px 18px rgba(0,0,0,0.10);
+        }
+
+        .complaint-card h3 {
+            color: #173F78;
+            margin-top: 0;
+        }
+
+        .complaint-card p {
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            background: #FFF2D8;
+            color: #8A5A00;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .complaint-image {
+            width: 100%;
+            max-height: 190px;
+            object-fit: cover;
+            border-radius: 7px;
+            margin-top: 10px;
+        }
+
+        .empty-message {
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 92%;
+            }
+
+            header {
+                padding: 20px 4%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>Explore Public Reports</h2>
+
+        <a href="{{ url_for('user_dashboard') }}" class="back-btn">
+            Back to Dashboard
+        </a>
+    </header>
+
+    <main class="container">
+
+        <h1>Community Complaints</h1>
+
+        <p>
+            Explore civic issues reported by citizens and stay informed
+            about the concerns in your community.
+        </p>
+
+        {% if complaints %}
+
+            <div class="complaint-grid">
+
+                {% for complaint in complaints %}
+
+                    <div class="complaint-card">
+
+                        <h3>{{ complaint.category }}</h3>
+
+                        <p>
+                            <strong>Tracking ID:</strong>
+                            {{ complaint.tracking_id }}
+                        </p>
+
+                        <p>
+                            <strong>Description:</strong>
+                            {{ complaint.description }}
+                        </p>
+
+                        <p>
+                            <strong>Location:</strong>
+                            {{ complaint.location }}
+                        </p>
+
+                        <p>
+                            <strong>Reported On:</strong>
+                            {{ complaint.created_at }}
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            <span class="status">
+                                {{ complaint.status }}
+                            </span>
+                        </p>
+
+                        {% if complaint.image %}
+                            <img
+                                src="{{ url_for('static', filename=complaint.image) }}"
+                                alt="Reported civic issue"
+                                class="complaint-image"
+                            >
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-message">
+                <h2>No Public Reports Yet</h2>
+                <p>There are currently no complaints to display.</p>
+            </div>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

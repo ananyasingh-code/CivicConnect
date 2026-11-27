@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Registration | CivicConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            background: #F2F4F7;
+            color: #263445;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        .login-header {
+            background: #173F78;
+            padding: 15px 8%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+        }
+
+        .login-header img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .login-container {
+            min-height: calc(100vh - 78px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 20px;
+            box-sizing: border-box;
+        }
+
+        .login-card {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            padding: 40px;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            box-sizing: border-box;
+        }
+
+        .login-card h1 {
+            color: #173F78;
+            margin: 0 0 10px;
+            text-align: center;
+        }
+
+        .login-card p {
+            color: #667085;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #DCE2EA;
+            border-radius: 7px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #173F78;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 13px;
+            background: #173F78;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .login-btn:hover {
+            background: #102D55;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #173F78;
+            text-decoration: none;
+        }
+
+        @media (max-width: 500px) {
+            .login-card {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="login-header">
+        <img src="/static/images/CivicConnect City Pin Logo.png"
+             alt="CivicConnect Logo">
+        <h2>CivicConnect</h2>
+    </header>
+
+    <main class="login-container">
+        <div class="login-card">
+
+           <h1>Create Account</h1>
+<p>Join CivicConnect and make your city better.</p>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div style="
+                background: #FFF4E5;
+                color: #8A4B08;
+                padding: 12px;
+                border-radius: 7px;
+                margin-bottom: 18px;
+                text-align: center;
+                font-size: 14px;
+            ">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+            <form action="{{ url_for('user_register') }}" method="POST">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="Enter your email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password"
+                           placeholder="Create a password"
+                           minlength="8" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" id="confirm_password"
+                           name="confirm_password"
+                           placeholder="Re-enter your password"
+                           minlength="8" required>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+            <a href="{{ url_for('user_login') }}" class="back-home">
+                Already have an account? Login
+            </a>
+
+            <a href="{{ url_for('home') }}" class="back-home">
+                ← Back to Homepage
+            </a>
+
+        </div>
+    </main>
+
+</body>
+</html>
