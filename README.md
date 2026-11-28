@@ -81,8 +81,8 @@ Citizens can submit complaints, upload images, track complaint status, and view 
 - **Samiksha Singh**  
   GitHub: https://github.com/samikshasingh696969-svg
 
-  **Anushka Sharma**
-    GitHub: https://github.com/anushka2006sharma-ui
+- **Anushka Sharma**
+  GitHub: https://github.com/anushka2006sharma-ui
 
 
 Special thanks to all contributors for their support and involvement in this project.
