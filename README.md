@@ -60,11 +60,13 @@ Citizens can submit complaints, upload images, track complaint status, and view 
 
    `ADMIN_PASSWORD=your_admin_password`
 
-5. Run the application:
+   
+
+6. Run the application:
 
    `python app.py`
 
-6. Open in your browser:
+7. Open in your browser:
 
    `http://127.0.0.1:5000/`
 
@@ -73,11 +75,15 @@ Citizens can submit complaints, upload images, track complaint status, and view 
 - **Ananya Singh** – Project Creator and Developer  
   GitHub: https://github.com/ananyasingh-code
 
-- **Priya**  
+- **Priya Kumari**  
   GitHub: https://github.com/priya-937
 
 - **Samiksha Singh**  
   GitHub: https://github.com/samikshasingh696969-svg
+
+  **Anushka Sharma**
+    GitHub: https://github.com/anushka2006sharma-ui
+
 
 Special thanks to all contributors for their support and involvement in this project.
 
