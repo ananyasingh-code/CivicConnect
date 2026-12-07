@@ -91,6 +91,6 @@ Special thanks to all contributors for their support and involvement in this pro
 
 To encourage citizen participation, improve civic issue reporting, and provide a transparent platform for complaint tracking and management.
 
-## 📄 License
+##  License
 
 This project is developed for educational and demonstration purposes.
